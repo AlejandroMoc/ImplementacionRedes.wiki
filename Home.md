@@ -8,21 +8,24 @@ Implementación de redes de área amplia y servicios distribuidos
 
 ## Índice
 
-A continuación se enlistan los contenidos de la wiki. Puedes hacer clic para acceder a cada una de las páginas.
+A continuación se listan los contenidos de la wiki. Puedes hacer clic para acceder a cada una de las secciones.
 
-- [Descripción]()
+- [Descripción](https://github.com/AlejandroMoc/ImplementacionRedes/wiki#descripci%C3%B3n-del-proyecto)
 
-- [Metodología]()
+- [Metodología](https://github.com/AlejandroMoc/ImplementacionRedes/wiki/Proyecto#metodolog%C3%ADa)
 
-- [Resultados]()
+- [Resultados](https://github.com/AlejandroMoc/ImplementacionRedes/wiki/Proyecto#resultados)
 
-- [Conclusiones]()
+- [Conclusiones](https://github.com/AlejandroMoc/ImplementacionRedes/wiki/Proyecto#conclusiones)
 
 ## Descripción del proyecto
 
 En este repositorio se presentan los procedimientos y documentación relativa al proyecto final del bloque de **Implementación de redes de área amplia y servicios distribuidos (Gpo. 502)** con los profesores Dulce María Vázquez Caro, Fabio Galo Domínguez, Rabi Soto Camacho y Emmanuel Torres Ríos. La entrega de este proyecto se dió el **xx de xx de 2025**.
 
 El objetivo de este reto es utilizar los conocimientos y habilidades necesarios para realizar un sistema por medio de clusters y la conexión entre distintas máquinas (por medio de un switch). Esto con el fin de permitir el estudio de la ponderación del poder de procesamiento distribuido entre computadoras de distintas capacidades para poder comparar su rendimiento con el costo de renta de un servicio similar en compañías como AWS. Se hará uso del sistema maestro-esclavo, donde una computadora será la encargada de distribuir el rendimiento del procesamiento de 600 imágenes entre las distintas computadoras esclavas. Por lo tanto, se hará uso de los conceptos de procesamiento de información, paralelización, costo-beneficio y de distribución de almacenamiento y procesamiento.
+
+Como herramientas empleadas se encuentra el uso de máquinas virtuales por medio de Oracle VirtualBox, así como un Switch.
+Los elementos que garantizan los resultados que se esperan obtener es el reporte, mismo que contendrá la información de la ejecución.
 
 ## Requisitos del proyecto
 
