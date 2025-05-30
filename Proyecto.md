@@ -25,15 +25,24 @@ https://help.ubuntu.com/community/MpichCluster
 Para crear la máquina virtual de la computadora maestra se utilizó Ubuntu Desktop 24.04. Se le brindó un total de 6 núcleos, 10240 MB de RAM y un espacio de disco virtual de 120 Gb. Tras haber creado la máquina virtual se ejecutaron los siguientes comandos:
 
 ```bash
-
+sudo hostnamectl set-hostname ub0
 sudo apt-get update
 sudo apt-get install openssh-server nfs-server build-essential mpich keychain mpich
+
+# En caso de estar usando Debian
+sudo apt-get install netplan.io
 ```
 
-Una vez hecho esto se estableció la configuración de las máquinas virtuales como Red Puenteada con enps03, es decir, la interfaz Ethernet. 
+Una vez hecho esto se estableció la configuración de las máquinas virtuales como Red Puenteada con enps03, es decir, la interfaz Ethernet.
 Como siguiente paso, se modificó el archivo de red con la siguiente configuración.
 
-`sudo nano /etc/netplan/00-installer-config.yaml`
+```bash
+# En caso de estar usando Debian
+sudo mkdir /etc/netplan
+
+# Siempre
+sudo nano /etc/netplan/00-installer-config.yaml
+```
 
 Aplicándole el siguiente contenido:
 
@@ -55,7 +64,13 @@ network:
                   via: 192.168.133.1
 ```
 
-`sudo netplan apply`
+```bash
+
+sudo netplan apply
+
+# En caso de estar en Debian
+sudo systemctl restart systemd-networkd.service
+```
 
 Tras ello, dentro de la computadora se modificó el archivo /etc/hosts con el siguiente contenido:
 `sudo nano /etc/hosts`
@@ -108,10 +123,11 @@ Una vez hecho esto es necesario
 
 ## Máquinas virtuales esclavas
 
-Para crear la máquina virtual de las computadoras esclavas se utilizó Debian. Se les brindó un total de 6 núcleos, 10240 MB de RAM y un espacio de disco virtual de 50 Gb. Tras haber creado la máquina virtual se ejecutaron los siguientes comandos:
+Para crear la máquina virtual de las computadoras esclavas se utilizó Debian. Se les brindó un total de 6 núcleos, 10240 MB de RAM y un espacio de disco virtual de 50 Gb. Tras haber creado la máquina virtual se ejecutaron los siguientes comandos.
 
 ```bash
-
+# Dependiendo del nombre de usuario
+sudo hostnamectl set-hostname ub2
 sudo apt-get update
 sudo apt-get install nfs-client openssh-server build-essential mpich
 
