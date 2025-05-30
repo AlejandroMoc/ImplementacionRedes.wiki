@@ -1,7 +1,6 @@
 # Metodología
 ## Solución propuesta
 
-
 Lorem Ipsum; cómo se va a diseñar la solución propuesta
 
 ## Entradas y salidas
@@ -62,8 +61,29 @@ Tras ello, dentro de la computadora se modificó el archivo /etc/hosts con el si
 192.168.133.103 ub3
 ```
 
-Tras ello, es necesario crear la carpeta correspondiente que será sincronizada.
-`sudo mkdir /mirror`
+Tras ello, es necesario crear la carpeta correspondiente que será sincronizada. También se comparte el contenido de la carpeta con otros nodos y se reinicia el servicio en la carpeta maestra.
+```
+sudo mkdir /mirror
+echo "/mirror *(rw,sync)" | sudo tee -a /etc/exports
+sudo service nfs-kernel-server restart
+```
+
+Tras ello se crea un usuario llamado mpiu con ID ub0 en cada una de las computadoras, y se le brinda permisos.
+```
+sudo adduser mpiu
+sudo usermod -aG sudo mpiu
+sudo chown mpiu /mirror
+```
+Como siguiente paso, y para generar la comunicación mediante SSH, aplicamos los siguientes comandos:
+```
+su - mpiu
+ssh­-keygen ­-t rsa
+cd .ssh
+cat id_rsa.pub >> authorized_keys
+
+#Para probar la conexión
+ssh ub1 hostname
+```
 
 ## Máquinas virtuales esclavas
 Para crear la máquina virtual de las computadoras esclavas se utilizó Debian. Se les brindó un total de 6 núcleos, 10240 MB de RAM y un espacio de disco virtual de 50 Gb. Tras haber creado la máquina virtual se ejecutaron los siguientes comandos:
@@ -111,6 +131,22 @@ Tras ello, dentro de la computadora se modificó el archivo /etc/hosts con el si
 Tras ello, es necesario crear la carpeta correspondiente que será sincronizada.
 `sudo mkdir /mirror`
 
+Una vez hecho esto se monta la carpeta /mirror del nodo maestro en cada uno de los ordenadores esclavos.
+```
+omid@ub1:~$ sudo mount ub0:/mirror /mirror
+omid@ub1:~$ sudo mount -a
+
+omid@ub2:~$ sudo mount ub0:/mirror /mirror
+omid@ub2:~$ sudo mount -a
+
+omid@ub3:~$ sudo mount ub0:/mirror /mirror
+omid@ub3:~$ sudo mount -a
+```
+Tras ello se crea un usuario llamado mpiu con ID ub0 en cada una de las computadoras, y se le brinda permisos.
+```
+sudo adduser mpiu
+sudo usermod -aG sudo mpiu
+```
 
 # Resultados
 
