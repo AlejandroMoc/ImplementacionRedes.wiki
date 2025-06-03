@@ -2,27 +2,61 @@
 
 ## Solución propuesta
 
-Lorem Ipsum; cómo se va a diseñar la solución propuesta
+La solución propuesta para este reto es la realización de un sistema que, mediante la conexión entre múltiples computadoras y el uso de la arquitectura esclava-maestra, permita distribuir el procesamiento de 609 imágenes con una resolución de 3000px de anchura y 3000px de altura. A cada una de estas imágenes se le aplicarán seis filtros:
+
+- Escala de grises
+- Voltear verticalmente a color
+- Voltear verticalmente en escala de grises
+- voltear horizontalmente a color
+- Voltear horizontalmente en escala de grises
+- Desenfoque, con un valor de núcleo de 55 a 155 pixeles.
+
+<!-- cómo se va a diseñar la solución propuesta -->
 
 ## Entradas y salidas
 
-Lorem Ipsum; cuáles son las entradas y las salidas
+<!-- Lorem Ipsum; cuáles son las entradas y las salidas -->
 
 ## Condiciones
 
-Lorem Ipsum;  las condiciones de operación del experimento
+Las condiciones de operación del experimento son que la máquina maestra se encuentre conectada con las computadoras esclavas por medio de un Switch Cisco Cataylist 2960 Plus. La computadora maestra deberá leer una carpeta de imágenes en formato .bmp (Bitmap), distribuyendo el procesamiento de estas entre las computadoras esclavas.
+
+Las imágenes son procesadas de forma individual en su computadora esclava asignada, y son regresadas a la computadora maestra. La carpeta de salida generada es una subcarpeta "Results", la cual se guarda en la carpeta de orígen seleccionada. Dentro de la carpeta "Results", se crean subcarpetas que indican el tipo de filtro aplicado. Por ejemplo, la carpeta "Blur".
+
+<!-- Lorem Ipsum;  las condiciones de operación del experimento -->
 
 ## Proceso de desarrollo
 
-Para desarrollar el código se tomó como base el código del profesor, siendo que primeramente se modificaron las funciones sobre als
+Para desarrollar el código se tomó como base el código del profesor, siendo que primeramente se modificaron las funciones sobre los filtros para el procesamiento de imágenes. Primeramente, se desarrolló una versión del código que procesara una imágen con múltiples filtros. Para ello, se adaptó el código del filtro en blanco y negro dado por el profesor, y se creó el resto de las funciones de los filtros.
 
-Para desarrollar el proyecto se tomó como referencia el siguiente tutorial para la creación de clusters mediante MPICH:
+### Arquitectura
 
-https://help.ubuntu.com/community/MpichCluster
+La arquitectura seleccionada para el proyecto fue la de procesamiento distribuído maestro-esclavo.
+Para desarrollar el proyecto se tomó como referencia el siguiente tutorial para la creación de clusters mediante MPICH, a pesar de que se modificaron algunas cosas:
+
+<https://help.ubuntu.com/community/MpichCluster>
+
+Para ello fue necesario verificar las especificaciones de las computadoras con el fin de elegir a la computadora maestra. Las especificaciones son las siguientes:
+
+|           | Sistema Operativo | RAM   | Cores | GHz      |
+|-----------|-------------------|-------|-------|----------|
+| Sarai     | Windows 11        | 16 GB | 6     | 2.60 GHz |
+| Marlon    | Windows 11        | 16 GB | 8     | 2.30 GHz |
+| Christian | macOS             | 8 GB  | 8     | 4.05 GHz |
+| Alejandro | Arch Linux        | 16 GB | 8     | 2.30 GHz |
+
+En base a esto, se eligió la computadora de Marlon como la maestra, y las computadoras de Saraí y Christian como las esclavas.
+Una vez elegido esto, se decidió crear las máquinas virtuales con las siguientes especificaciones:
+
+|           | Nombre de usuario | Nucleos   | RAM (MB) | ROM (GB) |
+|-----------|-------------------|-----------|----------|----------|
+| Marlon    | ub0               | 6         |          |          |
+| Christian | ub1               | 8         | 8192 MB  | 120 GB   |
+| Sarai     | ub2               | 6         | 9179 MB  | 100 GB   |
 
 ### Máquina virtual maestra
 
-Para crear la máquina virtual de la computadora maestra se utilizó Ubuntu Desktop 24.04. Se le brindó un total de 6 núcleos, 10240 MB de RAM y un espacio de disco virtual de 120 Gb. Tras haber creado la máquina virtual se ejecutaron los siguientes comandos:
+Para crear la máquina virtual de la computadora maestra se utilizó Ubuntu Desktop 24.04. Se le brindó un total de 6 núcleos, 10240 MB de RAM y un espacio de disco virtual de 120 GB. Tras haber creado la máquina virtual se ejecutaron los siguientes comandos:
 
 ```bash
 sudo hostnamectl set-hostname ub0
@@ -33,8 +67,9 @@ sudo apt-get install openssh-server nfs-server build-essential mpich keychain mp
 sudo apt-get install netplan.io
 ```
 
-Una vez hecho esto se estableció la configuración de las máquinas virtuales como Red Puenteada con enps03, es decir, la interfaz Ethernet.
-Como siguiente paso, se modificó el archivo de red con la siguiente configuración.
+Una vez hecho esto se estableció la configuración de las máquinas virtuales como Red Puenteada con enps03, es decir, la interfaz Ethernet de cada una de las computadoras. Esto se realizó en la interfaz de Oracle VirtualBox.
+
+Como siguiente paso, se modificó el archivo de red (ubicado en /etc) con la siguiente configuración.
 
 ```bash
 # En caso de estar usando Debian
@@ -121,20 +156,21 @@ ssh ub1 hostname
 
 Una vez hecho esto es necesario
 
-## Máquinas virtuales esclavas
+### Máquinas virtuales esclavas
 
-Para crear la máquina virtual de las computadoras esclavas se utilizó Debian. Se les brindó un total de 6 núcleos, 10240 MB de RAM y un espacio de disco virtual de 50 Gb. Tras haber creado la máquina virtual se ejecutaron los siguientes comandos.
+Para crear la máquina virtual de las computadoras esclavas se utilizó Ubuntu. Se les brindó un total de 8 núcleos, 8192 MB de RAM y un espacio de disco virtual de 50 GB. Se le dio nombre a las máquinas por medio del prefijo "ub", seguido del número de computadora al que se refiere. Tras haber las máquinas virtuales se ejecutaron los siguientes comandos.
 
 ```bash
-# Dependiendo del nombre de usuario
-sudo hostnamectl set-hostname ub2
-sudo apt-get update
-sudo apt-get install nfs-client openssh-server build-essential mpich
 
+# Instalar los paquetes necesarios
+sudo apt-get update
+sudo apt-get install openssh-server nfs-client openmpi-bin libopenmpi-dev
 ```
 
-Una vez hecho esto se estableció la configuración de las máquinas virtuales como Red Puenteada con enps03, es decir, la interfaz Ethernet. 
-Como siguiente paso, se modificó el archivo de red con la siguiente configuración.
+Una vez hecho esto se estableció la configuración de las máquinas virtuales como Red Puenteada con enps03, es decir, la interfaz Ethernet de cada una de las computadoras. Esto se realizó en la interfaz de Oracle VirtualBox.
+
+Como siguiente paso, se modificó el archivo de red (ubicado en /etc) con la siguiente configuración.
+
 `sudo nano /etc/netplan/00-installer-config.yaml`
 
 Aplicándole el siguiente contenido, donde depende de la dirección IP:
@@ -191,12 +227,12 @@ omid@ub3:~$ sudo mount -a
 
 ```
 
-Tras ello se crea un usuario llamado mpiu con ID ub0 en cada una de las computadoras, y se le brinda permisos.
+Tras ello se crea un usuario llamado mpiu con ID ub0 en cada una de las computadoras, y se le brinda los permisos necesarios por medio de los siguientes comandos:
 
 ```bash
 
-sudo adduser mpiu
-sudo usermod -aG sudo mpiu
+sudo useradd -u 1234 -d /mirror/mpiu -s /bin/bash mpiu
+getent passwd mpiu
 ```
 
 ## Resultados
