@@ -50,7 +50,7 @@ Una vez elegido esto, se decidió crear las máquinas virtuales con las siguient
 
 |           | Nombre de usuario | Nucleos   | RAM (MB) | ROM (GB) |
 |-----------|-------------------|-----------|----------|----------|
-| Marlon    | ub0               | 6         |          |          |
+| Marlon    | ub0               | 6         | 10240 MB | 200 GB   |
 | Christian | ub1               | 8         | 8192 MB  | 120 GB   |
 | Sarai     | ub2               | 6         | 9179 MB  | 100 GB   |
 
@@ -132,13 +132,7 @@ sudo service nfs-kernel-server restart
 
 Tras ello se crea un usuario llamado mpiu con ID ub0 en cada una de las computadoras, y se le brinda permisos.
 
-```bash
-
-sudo adduser mpiu
-sudo usermod -aG sudo mpiu
-sudo chown mpiu /mirror
-
-```
+`sudo adduser --uid 1234 --home /mirror/mpiu /mpiu`
 
 Como siguiente paso, y para generar la comunicación mediante SSH, aplicamos los siguientes comandos:
 
@@ -237,8 +231,34 @@ getent passwd mpiu
 
 ## Resultados
 
-Lorem Ipsum; comparación de los resultados esperados con los que se obtienen
+Como resultados se tiene que el sistema funciona correctamente, siendo que permite distribuir el procesamiento de las imágenes entre múltiples ordenadores. Se cumplen los resultados esperados, siendo que el sistema procesa las imágenes en 1200.16 segundos, o lo que es igual, en 20 minutos. Otra métrica de evaluación es que todas las imágenes hayan sido procesadas correctamente.
 
-## Definición de errores
+### Estimación de costos
 
-Lorem Ipsum. definición de errores en la medición y su calibración, condiciones del experimento) y conclusiones (qué elementos considera importantes para la obtención de los resultados de la práctica, que se puede hacer para modificar la respuesta de acuerdo a los datos del experimento)
+Para la implementación de nuestro sistema, se toma como PC de referencia la Mini PC Lanix Mini, con un procesador Intel Core i3-1215U, 16 GB de RAM, 512 GB de ROM SSD y sin un sistema operativo. Cada una de estas tiene un costo de $9,709.
+
+En nuestro caso, nuestro sistema requiere de 4 computadoras, por lo que el costo es de $38,828. Consideramos que este dispositivo es suficiente para los requisitos especificados. El procesador tiene una velocidad de 4.40 GHz, mientras que cada computadora tiene 6 núcleos. La memoria RAM y ROM, por otro lado, es aún mayor que la usada en las máquinas virtuales.
+
+<!-- Lorem Ipsum; comparación de los resultados esperados con los que se obtienen -->
+
+<!-- ### Definición de errores -->
+
+<!-- (definición de errores en la medición y su calibración, condiciones del experimento) y conclusiones -->
+
+### Condiciones del experimento
+
+El experimento se ejecuta con todas las computadoras conectadas al switch correspondiente y desde la computadora maestra. La computadora maestra debe tener con anterioridad la carpeta de imágenes a procesar.
+
+### Conclusiones
+
+Los elementos que consideramos importantes para la obtención de los resultados de la práctica son el tiempo de ejecución total que toma para que todo el sistema logre procesar todas las imágenes.
+
+#### Cambios futuros
+
+Como cambios futuros se proponen los siguientes cambios:
+
+- Optimizar las funciones de procesamiento de las imágenes para reducir el tiempo que tardan.
+- Probar con cantidades distintas de núcleos en las distintas máquinas virtuales.
+- Probar con distintas bases de datos de imágenes.
+
+<!-- (qué elementos considera importantes para la obtención de los resultados de la práctica, que se puede hacer para modificar la respuesta de acuerdo a los datos del experimento) -->
