@@ -1,4 +1,4 @@
-# Proyecto de 
+# Entrega Final
 Implementación de redes de área amplia y servicios distribuidos
 
 - [**A01424875**](mailto:a01424875@tec.mx) Marlon Yahir Martínez Chacón
@@ -12,7 +12,15 @@ A continuación se listan los contenidos de la wiki. Puedes hacer clic para acce
 
 - [Descripción](https://github.com/AlejandroMoc/ImplementacionRedes/wiki#descripci%C3%B3n-del-proyecto)
 
+- [Requisitos](https://github.com/AlejandroMoc/ImplementacionRedes/wiki#requisitos-del-proyecto)
+
 - [Metodología](https://github.com/AlejandroMoc/ImplementacionRedes/wiki/Proyecto#metodolog%C3%ADa)
+
+- [Solución propuesta](https://github.com/AlejandroMoc/ImplementacionRedes/wiki/Proyecto#soluci%C3%B3n-propuesta)
+
+- [Condiciones](https://github.com/AlejandroMoc/ImplementacionRedes/wiki/Proyecto#condiciones)
+
+- [Desarrollo] (https://github.com/AlejandroMoc/ImplementacionRedes/wiki/Proyecto#proceso-de-desarrollo)
 
 - [Resultados](https://github.com/AlejandroMoc/ImplementacionRedes/wiki/Proyecto#resultados)
 
