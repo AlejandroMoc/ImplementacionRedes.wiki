@@ -233,6 +233,12 @@ getent passwd mpiu
 
 Como resultados se tiene que el sistema funciona correctamente, siendo que permite distribuir el procesamiento de las imágenes entre múltiples ordenadores. Se cumplen los resultados esperados, siendo que el sistema procesa las imágenes en 1200.16 segundos, o lo que es igual, en 20 minutos. Otra métrica de evaluación es que todas las imágenes hayan sido procesadas correctamente.
 
+A continuación se muestran las evidencias del funcionamiento del sistema:
+
+[Video 1](https://youtu.be/JsYP9U_qZfI)
+
+[Video 2](https://youtu.be/GHJhjJ0ZG54)
+
 ### Estimación de costos
 
 - Para la implementación de nuestro sistema, podemos tomar como referencia la Mini PC Lanix Mini, con un procesador Intel Core i3-1215U, 16 GB de RAM, 512 GB de ROM SSD y sin un sistema operativo. Cada una de estas tiene un costo de $9,709.
