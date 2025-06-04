@@ -235,9 +235,40 @@ Como resultados se tiene que el sistema funciona correctamente, siendo que permi
 
 ### Estimación de costos
 
-Para la implementación de nuestro sistema, se toma como PC de referencia la Mini PC Lanix Mini, con un procesador Intel Core i3-1215U, 16 GB de RAM, 512 GB de ROM SSD y sin un sistema operativo. Cada una de estas tiene un costo de $9,709.
+- Para la implementación de nuestro sistema, podemos tomar como referencia la Mini PC Lanix Mini, con un procesador Intel Core i3-1215U, 16 GB de RAM, 512 GB de ROM SSD y sin un sistema operativo. Cada una de estas tiene un costo de $9,709.
 
-En nuestro caso, nuestro sistema requiere de 4 computadoras, por lo que el costo es de $38,828. Consideramos que este dispositivo es suficiente para los requisitos especificados. El procesador tiene una velocidad de 4.40 GHz, mientras que cada computadora tiene 6 núcleos. La memoria RAM y ROM, por otro lado, es aún mayor que la usada en las máquinas virtuales.
+    En nuestro caso, nuestro sistema requiere de 3 computadoras, por lo que el costo es de $29,127. Consideramos que este dispositivo es suficiente para los requisitos especificados. El procesador tiene una velocidad de 4.40 GHz, mientras que cada computadora tiene 6 núcleos. La memoria RAM y ROM, por otro lado, es aún mayor que la usada en las máquinas virtuales.
+
+- Por otro lado, si queremos usar la computadora Xtreme PC Gaming Dragonfly-White con un AMD Ryzen 5 8500G, 32 GB de RAM, Windows 11, e incluyendo periféricos, se tiene una cantidad menor de núcleos a costo de una mayor cantidad de RAM. No obstante, los núcleos son un 14% más rápidos a los que tenemos en nuestros procesadores, con una velocidad de 800 MHz (casi el doble) y una velocidad similar de reloj. Se requerirían 3 computadoras, por lo que el costo sería $29,127. Se cumplen los requisitos especificados de velocidad de procesamiento, cada una de estas computadoras tiene 6 núcleos y 4.40 GHz. Las memorias son mayores.
+
+    La diferencia en núcleos es pequeña, el nuevo sistema tiene menos núcleos (18 vs. 20), lo que podría resultar en un ligero aumento en el tiempo de procesamiento. El nuevo sistema tiene considerablemente más RAM (48,000 MB vs. 27,611 MB). Esto permite manejar más datos simultáneamente y puede acelerar tareas que requieren mucha memoria. El aumento estimado es entonces de 10 minutos.
+
+    Otros datos importantes a mencionar son que este nuevo sistema tiene 6 núcleos en cada computadora, lo que significaría que el rendimiento debería ser similar. Las nuevas computadoras tienen más RAM (32,000 MB), lo que puede ser beneficioso para manejar aplicaciones que requieren mucha memoria. En este caso demasiada para el proyecto, por lo que en este caso en específico no se requiere de una cantidad tan grande. Los periféricos tampoco son necesarios. Debido a todas las características combinadas, se supone un aumento en el tiempo total de procesamiento del 50%, es decir, 21 minutos adicionales. Los periféricos tampoco son necesarios. Si cada computadora costara $11,719, el precio total sería de $35,157.
+
+- Por otro lado podemos usar la Workstation Lenovo ThinkStation P3 Tiny con un Intel Core i7-14700, 18 GB de RAM, 512 GB en SSD, una NVIDIA T400 y Windows 11. La nueva computadora tiene significativamente menos núcleos (4 en comparación con 6 en cada computadora), lo que probablemente resultará en un aumento un tanto considerable en el tiempo de procesamiento. No obstante, el modelo de procesador es similar a los que ya tenemos, siendo estos i7 con una velocidad similar. La cantidad de RAM también es menor (16,000 MB frente a 27,611 MB), lo que puede permitir que se procese una mayor cantidad de imágenes.
+
+- Finalmente, si deseamos usar la estimación de costos mediante AWS, tenemos las siguientes opciones:
+
+  - c5.2xlarge
+    Núcleos: 8 vCPUs
+    RAM: 16 GB
+    Uso: Optimizada para computación intensiva.
+    Precio: Aproximadamente $0.34 por hora.
+    $0.34/hora × 0.7 horas × 3 = $0.714
+
+  - m5.2xlarge
+    Núcleos: 8 vCPUs
+    RAM: 32 GB
+    Uso: Balance entre computación y memoria.
+    Precio: Aproximadamente $0.384 por hora.
+    $0.384/hora × 0.7 horas × 3 = $0.8064
+
+  - c5n.2xlarge
+    Núcleos: 8 vCPUs
+    RAM: 20 GB
+    Uso: Alta capacidad de red y computación.
+    Precio: Aproximadamente $0.43 por hora.
+    $0.43/hora × 0.7 horas × 3 = $0.903
 
 <!-- Lorem Ipsum; comparación de los resultados esperados con los que se obtienen -->
 
