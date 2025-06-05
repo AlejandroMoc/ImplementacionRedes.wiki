@@ -248,7 +248,7 @@ python interface.py
 
 ## Resultados
 
-Como resultados se tiene que el sistema funciona correctamente, siendo que permite distribuir el procesamiento de las imágenes entre múltiples ordenadores. Se cumplen los resultados esperados, siendo que el sistema procesa las imágenes en 2,520 segundos, o lo que es igual, en 42 minutos. Otra métrica de evaluación es que todas las imágenes hayan sido procesadas correctamente.
+Como resultados se tiene que el sistema funciona correctamente, siendo que permite distribuir el procesamiento de las imágenes entre múltiples ordenadores. Se cumplen los resultados esperados y se hicieron varias pruebas con 100 imágenes, ya que el almacenamiento la computadora maestra no permitió hacer pruebas con 600 imágenes. El resultado que se consideró óptimo fue cuando se ocuparon 8 procesos distribuido en los 3 nodos, con este parámetro; el sistema procesó 100 imágenes en 454.448 segundos. Debido a esto, se estima que el sistema procesa las 600 imágenes en 2,726 segundos, o lo que es igual, en 45 minutos. Otra métrica de evaluación es que todas las imágenes hayan sido procesadas correctamente.
 
 A continuación se muestran las evidencias del funcionamiento del sistema:
 
