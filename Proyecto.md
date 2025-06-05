@@ -239,6 +239,8 @@ A continuación se muestran las evidencias del funcionamiento del sistema:
 
 [Video 2](https://youtu.be/GHJhjJ0ZG54)
 
+[Video 3: Prueba sin conexión en ub2](https://youtu.be/A3th4olrbuw)
+
 ### Estimación de costos
 
 - Para la implementación de nuestro sistema, podemos tomar como referencia la Mini PC Lanix Mini, con un procesador Intel Core i3-1215U, 16 GB de RAM, 512 GB de ROM SSD y sin un sistema operativo. Cada una de estas tiene un costo de $9,709.
