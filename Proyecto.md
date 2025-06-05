@@ -239,7 +239,7 @@ A continuación se muestran las evidencias del funcionamiento del sistema:
 
 [Video 2](https://youtu.be/GHJhjJ0ZG54)
 
-[Video 3: Prueba sin conexión en ub2](https://youtu.be/A3th4olrbuw)
+[Video 3: Prueba sin conexión en ub2](https://youtu.be/lIrebDh987A)
 
 ### Estimación de costos
 
