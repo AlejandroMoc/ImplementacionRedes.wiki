@@ -231,7 +231,7 @@ getent passwd mpiu
 
 ## Resultados
 
-Como resultados se tiene que el sistema funciona correctamente, siendo que permite distribuir el procesamiento de las imágenes entre múltiples ordenadores. Se cumplen los resultados esperados, siendo que el sistema procesa las imágenes en 1200.16 segundos, o lo que es igual, en 20 minutos. Otra métrica de evaluación es que todas las imágenes hayan sido procesadas correctamente.
+Como resultados se tiene que el sistema funciona correctamente, siendo que permite distribuir el procesamiento de las imágenes entre múltiples ordenadores. Se cumplen los resultados esperados, siendo que el sistema procesa las imágenes en 2,520 segundos, o lo que es igual, en 42 minutos. Otra métrica de evaluación es que todas las imágenes hayan sido procesadas correctamente.
 
 A continuación se muestran las evidencias del funcionamiento del sistema:
 
