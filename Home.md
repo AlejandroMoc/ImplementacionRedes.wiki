@@ -20,7 +20,7 @@ A continuación se listan los contenidos de la wiki. Puedes hacer clic para acce
 
 - [Condiciones](https://github.com/AlejandroMoc/ImplementacionRedes/wiki/Proyecto#condiciones)
 
-- [Desarrollo] (https://github.com/AlejandroMoc/ImplementacionRedes/wiki/Proyecto#proceso-de-desarrollo)
+- [Desarrollo](https://github.com/AlejandroMoc/ImplementacionRedes/wiki/Proyecto#proceso-de-desarrollo)
 
 - [Resultados](https://github.com/AlejandroMoc/ImplementacionRedes/wiki/Proyecto#resultados)
 
