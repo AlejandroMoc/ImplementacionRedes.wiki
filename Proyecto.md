@@ -229,16 +229,19 @@ sudo useradd -u 1234 -d /mirror/mpiu -s /bin/bash mpiu
 getent passwd mpiu
 ```
 ## Compilación
-Se ocupo este comando para compilar el código en las computadoras esclavas y maestra, se compiló en las 2 diferentes arquitecturas que tienen los dispositivos ocupados
+Se utilizó este comando para compilar el código tanto en la computadora maestra como en las esclavas, considerando las dos arquitecturas distintas presentes en los dispositivos utilizados.
+
 ```bash
 ./build_on_all_nodes.sh 
 ```
 Después se ocupa este comando para comprobar que todos los nodos se encuentre conectados. Si alguno no se encuentra conectado, se cambia el machinefile
+
 ```bash
 generate_machinefile.sh
 ```
 
 Por último se ejecuta la interfaz desde python 
+
 ```bash
 python interface.py
 ```
