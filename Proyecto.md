@@ -288,7 +288,7 @@ El experimento se ejecuta con todas las computadoras conectadas al switch corres
 
 ### Conclusiones
 
-Los elementos que consideramos importantes para la obtención de los resultados de la práctica son el tiempo de ejecución total que toma para que todo el sistema logre procesar todas las imágenes.
+Los elementos que consideramos importantes para la obtención de los resultados de la práctica son el tiempo de ejecución total que toma para que todo el sistema logre procesar todas las imágenes. De igual forma creemos que la práctica se realizó correctamente, permitiendo brindarle un sistema distribuido con múltiples alternativas y costos viables al socio formador. De igual manera, este proyecto permitió entender mejor la arquitectura esclavo-maestra y la forma en que es posible usar archivos ejecutables para distribuir la carga de procesamientos entre distintas máquinas. Fue también posible entender cómo las especificaciones de las computadoras influyen en el sistema. Otro tema que consideramos importante fue el abordar el procesamiento de imágenes, la teoría de cómo funcionan estas y la forma en que cada filtro opera diferentemente para producir resultados variados. El uso de C como lenguaje permitió también mejorar y refinar nuestras capacidades al respecto, algo que es fuertemente agradecido.
 
 #### Cambios futuros
 
