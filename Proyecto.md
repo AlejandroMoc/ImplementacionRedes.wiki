@@ -260,7 +260,9 @@ Pruebas de 100 imágenes
 
 [Prueba 3](https://youtu.be/QbjZ06ZoZ2U)
 
-[Video 3: Prueba sin conexión en ub2](https://youtu.be/e0zYC_Y-VV8)
+Pruebas 100 imágenes sin conexión en ub2
+
+[Prueba](https://youtu.be/e0zYC_Y-VV8)
 
 ### Estimación de costos
 
