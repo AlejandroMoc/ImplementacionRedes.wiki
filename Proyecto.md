@@ -252,9 +252,13 @@ Como resultados se tiene que el sistema funciona correctamente, siendo que permi
 
 A continuación se muestran las evidencias del funcionamiento del sistema:
 
-[Video 1](https://youtu.be/JsYP9U_qZfI)
+Pruebas de 100 imágenes
 
-[Video 2](https://youtu.be/GHJhjJ0ZG54)
+[Prueba 1](https://youtu.be/JsYP9U_qZfI)
+
+[Prueba 2](https://youtu.be/GHJhjJ0ZG54)
+
+[Prueba 3](https://youtu.be/QbjZ06ZoZ2U)
 
 [Video 3: Prueba sin conexión en ub2](https://youtu.be/e0zYC_Y-VV8)
 
